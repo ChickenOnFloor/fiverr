@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "../concept.css";
+
+@theme {
+  --color-bg: oklch(15.5% 0.008 50);
+  --color-ink: oklch(93% 0.018 85);
+  --color-muted: oklch(70% 0.018 70);
+  --color-accent: oklch(72% 0.14 50);
+  --color-line: oklch(30% 0.012 60);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-instrument);
+}
+
+:root { --gutter: clamp(1.25rem, 6vw, 6rem); color-scheme: dark; }
+
+body {
+  background:
+    radial-gradient(90vmax 70vmax at 75% 30%, oklch(24% 0.035 50), transparent 70%) fixed,
+    var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-geist), system-ui, sans-serif;
+  line-height: 1.55;
+}
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+::selection { background: var(--color-accent); color: var(--color-bg); }
+
+.panel { display: flex; min-height: 100svh; flex-direction: column; justify-content: center; padding: 6rem var(--gutter) 3rem; }
+.panel-right { align-items: flex-end; }
+.copy { max-width: 26rem; }
+.label { margin-bottom: 1rem; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent); }
+
+.hero { font-size: clamp(4rem, 11.5vw, 11rem); line-height: 0.9; letter-spacing: -0.025em; }
+.title { font-size: clamp(2.75rem, 5.5vw, 5.5rem); line-height: 0.98; letter-spacing: -0.02em; }
+.giant { font-size: clamp(3.5rem, 11vw, 11rem); line-height: 0.95; letter-spacing: -0.025em; }
+
+/* Hero moves with CSS only, so it never waits for JavaScript. */
+.line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line > span { display: block; animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.line:nth-child(2) > span { animation-delay: 0.1s; }
+@keyframes rise { from { transform: translateY(110%); } }
+
+.link { background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px; padding-block: 0.25rem; transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.link:hover, .link:focus-visible { background-size: 100% 1px; background-position: left bottom; }
+
+.chip { display: inline-flex; min-height: 44px; cursor: pointer; align-items: center; gap: 0.6rem; border: 1px solid var(--color-line); border-radius: 999px; padding: 0 1.25rem; transition: border-color 0.2s, background-color 0.2s; }
+.chip:hover { border-color: var(--color-muted); }
+.chip[aria-pressed="true"] { border-color: var(--color-ink); background: oklch(100% 0 0 / 0.07); }
+
+.cta { min-height: 56px; cursor: pointer; border-radius: 999px; background: var(--color-ink); padding: 0 2.25rem; color: var(--color-bg); transition: background-color 0.25s; }
+.cta:hover { background: var(--color-accent); }
+
+.skip { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 60; transform: translateY(-200%); background: var(--color-ink); color: var(--color-bg); padding: 0.5rem 1rem; }
+.skip:focus { transform: none; }
+
+.grain { pointer-events: none; position: fixed; inset: 0; z-index: 40; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Shown when WebGL is not available. */
+.poster { position: absolute; top: 50%; right: 12vw; width: min(34vmin, 22rem); aspect-ratio: 1; translate: 0 -50%; border-radius: 999px; border: 1.25rem solid #c98a62; background: #16181d; box-shadow: 0 3rem 6rem #0008; }
+
+@media (max-width: 767px) {
+  .panel { justify-content: flex-end; align-items: flex-start; background: linear-gradient(transparent 45%, var(--color-bg) 72%); }
+  .poster { top: 28%; right: 50%; translate: 50% -50%; }
+}

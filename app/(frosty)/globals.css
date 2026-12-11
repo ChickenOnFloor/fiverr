@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "../concept.css";
+
+@theme {
+  --color-bg: #fff4ec;
+  --color-ink: #43202a;
+  --color-muted: #7d5560;
+  --color-berry: #b81f4c;
+  --color-line: #ecd3cd;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fraunces);
+}
+
+:root { --gutter: clamp(1.25rem, 6vw, 6rem); color-scheme: light; }
+
+body {
+  background:
+    radial-gradient(80vmax 70vmax at 78% 35%, #ffd9e2, transparent 65%) fixed,
+    radial-gradient(60vmax 60vmax at 0% 100%, #ffe9c7, transparent 65%) fixed,
+    var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  line-height: 1.55;
+}
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--color-berry); outline-offset: 3px; }
+.font-display { font-variation-settings: 'SOFT' 100; }
+
+.panel { display: flex; min-height: 100svh; flex-direction: column; justify-content: center; align-items: flex-start; padding: 6rem var(--gutter) 3rem; }
+.panel-right { align-items: flex-end; }
+.copy { max-width: 28rem; }
+.label { margin-bottom: 1rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-berry); }
+
+.hero { font-size: clamp(3.25rem, 7.4vw, 8rem); line-height: 0.98; letter-spacing: -0.025em; font-weight: 600; }
+.hero em { color: var(--color-berry); }
+.title { font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; }
+
+/* Hero moves with CSS only, so it never waits for JavaScript. */
+.line { display: block; overflow: hidden; padding: 0 0.1em 0.24em 0; margin-bottom: -0.16em; }
+.line > span { display: block; animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.line:nth-child(2) > span { animation-delay: 0.08s; }
+.line:nth-child(3) > span { animation-delay: 0.16s; }
+@keyframes rise { from { transform: translateY(135%); } }
+
+.link { padding-block: 0.25rem; border-bottom: 2px solid transparent; transition: border-color 0.25s; }
+.link:hover { border-color: var(--color-berry); }
+
+.cta, .add, .checkout, .chip, .step { cursor: pointer; border-radius: 999px; font-weight: 800; transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+.cta:active, .add:active, .checkout:active, .chip:active, .step:active { transform: scale(0.96); }
+.cta { display: inline-flex; min-height: 56px; align-items: center; background: var(--color-berry); padding: 0 2.25rem; color: #fff; }
+.cta:hover { background: var(--color-ink); }
+.chip { display: inline-flex; min-height: 44px; align-items: center; gap: 0.6rem; border: 2px solid var(--color-line); background: #fff9; padding: 0 1.1rem; }
+.chip:hover { border-color: var(--color-muted); }
+.chip[aria-pressed="true"] { border-color: var(--color-ink); background: #fff; }
+
+.card { border-radius: 1.5rem; background: #fff; padding: 0.85rem 0.85rem 1.1rem; box-shadow: 0 1rem 3rem #7a2a3a12; }
+.card:hover .art { transform: translateY(-6px) rotate(-3deg); }
+.art { width: min(100%, 12rem); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.add { margin-top: 1rem; min-height: 44px; width: 100%; border: 2px solid var(--color-ink); }
+.add:hover { background: var(--color-ink); color: #fff; }
+.step { width: 44px; height: 44px; border: 1px solid #ffffff55; }
+.step:hover { background: #ffffff22; }
+.checkout { min-height: 52px; background: #ffd1dc; padding: 0 2rem; color: var(--color-ink); }
+.checkout:hover { background: #fff; }
+
+.skip { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 60; transform: translateY(-200%); background: var(--color-ink); color: #fff; padding: 0.5rem 1rem; }
+.skip:focus { transform: none; }
+
+/* Shown when WebGL is not available. */
+.poster { position: absolute; top: 50%; right: 12vw; width: min(36vmin, 22rem); aspect-ratio: 4 / 3; translate: 0 -50%; border-radius: 1.5rem; background: linear-gradient(#f27d9d 0 30%, #f6cf8e 30% 50%, #fff3e2 50% 60%, #f6cf8e 60% 80%, #fff3e2 80% 87%, #f6cf8e 87%); box-shadow: 0 3rem 4rem -2rem #7a2a3a55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .art { transform: none; }
+}
+
+@media (max-width: 767px) {
+  .panel { justify-content: flex-end; background: linear-gradient(transparent 40%, var(--color-bg) 62%); }
+  .poster { top: 26%; right: 50%; translate: 50% -50%; }
+}
