@@ -1,7 +1,7 @@
 // Edit this file to put your own details on the portfolio.
 export const ME = {
-  name: 'Your Name',
-  role: 'Web designer & developer',
+  name: 'Jawwad',
+  role: 'MERN stack developer',
   // Your Fiverr profile address, once the gig is live. Leave empty to hide the button.
   fiverr: '',
 }
